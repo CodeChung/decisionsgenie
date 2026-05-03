@@ -1,0 +1,26 @@
+# Podfile additions for LocalLlamaApp
+#
+# The CLI generates a working Podfile. llama.rn works out of the box on recent
+# RN templates, but two things are worth verifying:
+#
+# 1. Deployment target. llama.rn's Metal backend needs iOS 14+. Most current RN
+#    templates already set 15.1, but if you're on an older template:
+#
+#      platform :ios, '15.1'
+#
+# 2. Use frameworks. llama.rn ships precompiled XCFrameworks. The default
+#    template settings handle this; no changes needed in most cases.
+#
+# After `pod install`, if you see linker errors mentioning Metal symbols, add
+# this to your post_install block:
+#
+#      post_install do |installer|
+#        react_native_post_install(installer, ...)  # keep the existing line
+#        installer.pods_project.targets.each do |target|
+#          if target.name == 'llama-rn'
+#            target.build_configurations.each do |config|
+#              config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.1'
+#            end
+#          end
+#        end
+#      end
